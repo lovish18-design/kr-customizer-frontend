@@ -1,12 +1,21 @@
-import Button from "./Button";
 import CustomizerMockup from "./CustomizerMockup";
 import SectionHeader from "./SectionHeader";
 import { benefits } from "@/lib/content";
+import InteractiveHero from "./InteractiveHero";
+import Button from "./Button";
 
 const imageSections = {
   hero: {
     src: "/assets/section-01-hero.png",
-    alt: "KR Customizer hero section"
+    alt: "KR Customizer hero section",
+    hotspots: [
+      { href: "/register", label: "Start Free Trial", className: "left-[8.5%] top-[83.5%] h-[9%] w-[12.5%]" },
+      { href: "/contact", label: "See Live Demo", className: "left-[22.5%] top-[83.5%] h-[9%] w-[11.8%]" }
+    ],
+    mobileActions: [
+      { href: "/register", label: "Start Free Trial" },
+      { href: "/contact", label: "See Live Demo" }
+    ]
   },
   features: {
     src: "/assets/section-02-features.png",
@@ -18,7 +27,15 @@ const imageSections = {
   },
   different: {
     src: "/assets/section-04-different.png",
-    alt: "What makes KR Customizer different from Zakeke"
+    alt: "What makes KR Customizer different from Zakeke",
+    hotspots: [
+      { href: "/contact", label: "See it in action", className: "left-[8.2%] top-[55%] h-[7%] w-[13%]" },
+      { href: "/register", label: "Add to Store", className: "left-[57%] top-[30%] h-[5%] w-[11%]" }
+    ],
+    mobileActions: [
+      { href: "/contact", label: "See it in action" },
+      { href: "/register", label: "Add to Store" }
+    ]
   },
   workflow: {
     src: "/assets/section-05-workflow.png",
@@ -30,7 +47,13 @@ const imageSections = {
   },
   lead: {
     src: "/assets/section-07-lead-form.png",
-    alt: "Ready to transform customization workflow"
+    alt: "Ready to transform customization workflow",
+    hotspots: [
+      { href: "/register", label: "Start Free Trial", className: "left-[63.5%] top-[73%] h-[9%] w-[25.5%]" }
+    ],
+    mobileActions: [
+      { href: "/register", label: "Start Free Trial" }
+    ]
   }
 };
 
@@ -39,15 +62,32 @@ export function ImageSection({ name, className = "" }) {
 
   return (
     <section className={`bg-cream ${className}`}>
-      <div className="mx-auto w-full max-w-[1440px] overflow-hidden">
+      <div className="relative mx-auto w-full max-w-[1440px] overflow-hidden">
         <img src={image.src} alt={image.alt} className="h-auto w-full" />
+        {image.hotspots?.map((hotspot) => (
+          <a
+            key={`${name}-${hotspot.label}`}
+            href={hotspot.href}
+            aria-label={hotspot.label}
+            className={`absolute hidden rounded-md transition hover:bg-butter/10 focus:bg-butter/10 focus:outline-none focus:ring-4 focus:ring-butter/40 sm:block ${hotspot.className}`}
+          />
+        ))}
       </div>
+      {image.mobileActions ? (
+        <div className="container-page flex flex-col gap-3 bg-cream py-4 sm:hidden">
+          {image.mobileActions.map((action) => (
+            <Button key={action.label} href={action.href} className="w-full">
+              {action.label}
+            </Button>
+          ))}
+        </div>
+      ) : null}
     </section>
   );
 }
 
 export function Hero() {
-  return <ImageSection name="hero" />;
+  return <InteractiveHero />;
 }
 
 export function FeatureGrid() {
@@ -126,12 +166,26 @@ export function Benefits() {
 export function CtaBanner() {
   return (
     <section className="bg-cream py-12">
-      <div className="mx-auto w-full max-w-[1192px] overflow-hidden rounded-[28px] shadow-soft sm:w-[calc(100%-32px)] lg:rounded-[40px]">
+      <div className="relative mx-auto w-full max-w-[1192px] overflow-hidden rounded-[28px] shadow-soft sm:w-[calc(100%-32px)] lg:rounded-[40px]">
         <img
           src="/assets/cta-banner.png"
           alt="Ready to get started with KR Customizer"
           className="h-auto w-full"
         />
+        <a
+          href="/register"
+          aria-label="Start Your Free Trial Now"
+          className="absolute left-[24.7%] top-[65.4%] hidden h-[17.8%] w-[26.5%] rounded-xl transition hover:bg-white/10 focus:outline-none focus:ring-4 focus:ring-white/40 sm:block"
+        />
+        <a
+          href="/contact"
+          aria-label="Book a Demo Today"
+          className="absolute left-[53.2%] top-[65.4%] hidden h-[17.8%] w-[22%] rounded-xl transition hover:bg-butter/10 focus:outline-none focus:ring-4 focus:ring-white/40 sm:block"
+        />
+      </div>
+      <div className="container-page flex flex-col gap-3 pt-4 sm:hidden">
+        <Button href="/register" className="w-full">Start Your Free Trial Now</Button>
+        <Button href="/contact" variant="outline" className="w-full">Book a Demo Today</Button>
       </div>
     </section>
   );
