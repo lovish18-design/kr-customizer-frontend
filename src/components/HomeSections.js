@@ -1,67 +1,65 @@
 import Button from "./Button";
 import CustomizerMockup from "./CustomizerMockup";
-import FeatureCard from "./FeatureCard";
 import SectionHeader from "./SectionHeader";
-import { benefits, featureCards, processSteps } from "@/lib/content";
+import { benefits } from "@/lib/content";
 
-export function Hero() {
+const imageSections = {
+  hero: {
+    src: "/assets/section-01-hero.png",
+    alt: "KR Customizer hero section"
+  },
+  features: {
+    src: "/assets/section-02-features.png",
+    alt: "Why companies are moving to KR Customizer"
+  },
+  tools: {
+    src: "/assets/section-03-multiple-tools.png",
+    alt: "Why use multiple tools section"
+  },
+  different: {
+    src: "/assets/section-04-different.png",
+    alt: "What makes KR Customizer different from Zakeke"
+  },
+  workflow: {
+    src: "/assets/section-05-workflow.png",
+    alt: "How KR Customizer works"
+  },
+  ready: {
+    src: "/assets/section-06-ready-easier.png",
+    alt: "Ready for something easier section"
+  },
+  lead: {
+    src: "/assets/section-07-lead-form.png",
+    alt: "Ready to transform customization workflow"
+  }
+};
+
+export function ImageSection({ name, className = "" }) {
+  const image = imageSections[name];
+
   return (
-    <section className="bg-[#fbf8f1] py-14 sm:py-20">
-      <div className="container-page grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="animate-reveal">
-          <span className="inline-flex rounded-full bg-butter/25 px-3 py-1 text-xs font-bold text-olive">For custom product stores</span>
-          <h1 className="mt-5 max-w-xl text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-            Think Zakeke is your only choice? See what KR Customizer can do.
-          </h1>
-          <p className="mt-5 max-w-xl text-base leading-7 text-muted">
-            A responsive product customization platform for print-on-demand brands, local stores, and growing e-commerce teams.
-          </p>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Button href="/register">Start Free Trial</Button>
-            <Button href="/contact" variant="outline">Book a Demo</Button>
-          </div>
-        </div>
-        <CustomizerMockup className="animate-reveal" />
+    <section className={`bg-cream ${className}`}>
+      <div className="mx-auto w-full max-w-[1440px] overflow-hidden">
+        <img src={image.src} alt={image.alt} className="h-auto w-full" />
       </div>
     </section>
   );
+}
+
+export function Hero() {
+  return <ImageSection name="hero" />;
 }
 
 export function FeatureGrid() {
-  return (
-    <section className="bg-mist py-16 sm:py-20">
-      <div className="container-page">
-        <SectionHeader title="Why Are More Companies Moving From Zakeke to KR Customizer?" text="A cleaner workflow for teams that want speed, control, and simple product personalization." />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {featureCards.map((feature) => (
-            <FeatureCard key={feature.title} {...feature} />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  return <ImageSection name="features" />;
 }
 
 export function MultiTools() {
-  return (
-    <section className="bg-[#fff9fb] py-16 sm:py-20">
-      <div className="container-page">
-        <SectionHeader title="Why Use Multiple Tools?" text="When one platform powers your store, preview, and production flow." />
-        <div className="relative mx-auto mt-10 max-w-3xl rounded-lg bg-white p-4 shadow-soft">
-          <div className="soft-grid grid min-h-72 place-items-center rounded-md bg-[#ece8df] p-5">
-            <div className="rounded-lg bg-ink p-3 shadow-soft">
-              <CustomizerMockup className="w-full max-w-xl shadow-none" />
-            </div>
-          </div>
-          {["Upload Product Configurator", "Add Text", "On Demand Customizer", "Shared Product Configurator", "Product Personalizer"].map((tag, index) => (
-            <span key={tag} className={`absolute hidden rounded-full bg-white px-4 py-2 text-xs font-semibold shadow-card sm:block ${index % 2 ? "right-0" : "left-0"} ${index < 2 ? "top-12" : index < 4 ? "top-1/2" : "bottom-10"}`}>
-              {tag}
-            </span>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  return <ImageSection name="tools" />;
+}
+
+export function DifferentSection() {
+  return <ImageSection name="different" />;
 }
 
 export function PrintOnDemand() {
@@ -100,22 +98,11 @@ export function PrintOnDemand() {
 }
 
 export function Workflow() {
-  return (
-    <section className="bg-mist py-16 sm:py-20">
-      <div className="container-page">
-        <SectionHeader title="How KR Customizer Works" text="Simple steps. Powerful results." />
-        <div className="mt-10 grid gap-4 md:grid-cols-4">
-          {processSteps.map((step, index) => (
-            <article key={step} className="rounded-lg border border-black/5 bg-white p-6 shadow-card">
-              <p className="text-3xl font-black text-black/10">0{index + 1}</p>
-              <h3 className="mt-4 font-bold">{step}</h3>
-              <p className="mt-2 text-sm leading-6 text-muted">Keep every part of the setup clear for store owners and shoppers.</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+  return <ImageSection name="workflow" />;
+}
+
+export function ReadyEasierSection() {
+  return <ImageSection name="ready" />;
 }
 
 export function Benefits() {
@@ -138,42 +125,18 @@ export function Benefits() {
 
 export function CtaBanner() {
   return (
-    <section className="bg-cream py-14">
-      <div className="container-page rounded-lg bg-olive px-6 py-12 text-center text-white shadow-soft">
-        <h2 className="text-3xl font-bold">Ready to Get Started?</h2>
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-white/80">
-          Bring your first product online with a cleaner setup, responsive design, and reusable frontend foundation.
-        </p>
-        <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-          <Button href="/register" variant="dark">Start your free trial now</Button>
-          <Button href="/contact" variant="outline">Book a demo today</Button>
-        </div>
+    <section className="bg-cream py-12">
+      <div className="mx-auto w-full max-w-[1192px] overflow-hidden rounded-[28px] shadow-soft sm:w-[calc(100%-32px)] lg:rounded-[40px]">
+        <img
+          src="/assets/cta-banner.png"
+          alt="Ready to get started with KR Customizer"
+          className="h-auto w-full"
+        />
       </div>
     </section>
   );
 }
 
 export function LeadFormSection() {
-  return (
-    <section className="bg-gradient-to-br from-[#e7e7e0] to-[#f8f8f4] py-16 sm:py-20">
-      <div className="container-page grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
-        <div>
-          <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-olive shadow-card">AI Optimized</span>
-          <h2 className="mt-5 text-4xl font-bold tracking-tight">Ready to transform Your Customization Workflow?</h2>
-          <p className="mt-4 max-w-xl text-sm leading-7 text-muted">
-            Elevate your e-commerce presence with a design experience customers can understand instantly.
-          </p>
-        </div>
-        <div className="rounded-lg bg-white p-6 shadow-soft">
-          <p className="text-sm font-bold">Start Your Journey</p>
-          <div className="mt-4 space-y-3">
-            {["Full name", "Email address", "Website URL"].map((label) => (
-              <input key={label} className="h-11 w-full rounded-md border border-black/10 px-3 text-sm outline-none transition focus:border-butter focus:ring-4 focus:ring-butter/20" placeholder={label} />
-            ))}
-          </div>
-          <Button className="mt-4 w-full" variant="dark">Start Free Trial</Button>
-        </div>
-      </div>
-    </section>
-  );
+  return <ImageSection name="lead" />;
 }

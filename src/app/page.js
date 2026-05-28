@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Benefits, CtaBanner, FeatureGrid, Hero, LeadFormSection, MultiTools, PrintOnDemand, Workflow } from "@/components/HomeSections";
+import { CtaBanner, DifferentSection, FeatureGrid, Hero, LeadFormSection, MultiTools, ReadyEasierSection, Workflow } from "@/components/HomeSections";
 
 export default function HomePage() {
   return (
@@ -10,9 +10,9 @@ export default function HomePage() {
         <Hero />
         <FeatureGrid />
         <MultiTools />
-        <PrintOnDemand />
+        <DifferentSection />
         <Workflow />
-        <Benefits />
+        <ReadyEasierSection />
         <CtaBanner />
         <LeadFormSection />
       </main>

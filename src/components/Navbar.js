@@ -4,8 +4,16 @@ import Button from "./Button";
 
 export default function Navbar() {
   return (
-    <header className="sticky top-0 z-50 border-b border-black/5 bg-cream/90 backdrop-blur-xl">
-      <nav className="container-page flex h-16 items-center justify-between gap-5">
+    <header className="sticky top-0 z-50 border-b border-black/5 bg-white">
+      <div className="hidden h-[88px] w-full overflow-hidden lg:block">
+        <img
+          src="/assets/header.png"
+          alt="KR Customizer navigation"
+          className="h-full w-full object-cover object-center"
+        />
+      </div>
+
+      <nav className="container-page flex h-16 items-center justify-between gap-5 lg:hidden">
         <Link href="/" className="flex items-center gap-2 font-bold tracking-tight">
           <span className="grid h-8 w-8 place-items-center rounded-full bg-butter text-sm">KR</span>
           <span>KR customizer</span>
